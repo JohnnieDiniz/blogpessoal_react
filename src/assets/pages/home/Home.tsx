@@ -2,76 +2,30 @@
 export default function Home() {
 
   return (
-    <div
-    style = {{
-        backgroundColor: "#312e81",
-        display: "flex",
-        justifyContent: "center"
-    }}
-    >
-        <div
-        style={{
-            display: "grid",
-            gridTemplateColumns: "1fr 1fr",
-            color: "white",
-            maxWidth: "1280px"
-        }}
-        >
+    /*Container principal*/
+    <div className="bg-indigo-900 flex justify-center">
+        {/*Conainer com duas colunas*/}
+        <div className="container grid grid-cols-2 text-white">
             {/*Conteúdo Texto*/}
-            <div
-            style={{
-                display: "flex",
-                flexDirection: "column",
-                gap: "1rem",
-                alignItems: "center",
-                justifyContent: "center",
-                paddingTop: "1rem",
-                paddingBottom: "1rem"
-            }}
-            >
-                <h2
-                style={{
-                    fontSize: "3rem",
-                    fontWeight: "bold"
-                }}
-                >Seja bem vindo!</h2>
-
-
-                <p
-                style={{
-                    fontSize: "1.25rem"
-                }}
-                >Expresse aqui suas ideias</p>
-
-
-                <div
-                style={{
-                    borderRadius: "0.5rem",
-                    border: "2px solid white",
-                    padding: "0.5rem 1rem"
-
-                }}
-                >
-                    <div
-                style={{
-                    display: "flex",
-                    justifyContent: "space-around",
-                    gap: "1rem"
-                }}
+            <div className="flex flex-col gap-4 items-center justify-center py-4">
+                <h2 className="text-5xl font-bold animate-pulse">
+                    Seja bem vindo!
+                </h2>
+                <p className="text-xl">
+                    Expresse aqui suas ideias</p>
+                <div className="rounded-lg border-2 border-solid border-white py-2 px-4">
+                    <div className="flex justify-around gap-4 "
                 >Nova postagem</div>
                 </div>
 
             </div>
 
             {/*Imagem da página home*/}
-            <div
-            style={{
-                display: "flex",
-                justifyContent: "center"
-            }}
-            >
-                <img src="https://i.imgur.com/fyfri1v.png"
+            <div className="flex justify-center">
+                <img 
+                src="https://i.imgur.com/fyfri1v.png"
                 alt="Imagem da página home"
+                className="w-2/3"
                 style={{
                     width: "66%"
                 }}
