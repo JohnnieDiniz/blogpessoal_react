@@ -1,9 +1,11 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom"
-import Home from "./assets/pages/home/Home"
+
 import Footer from "./components/footer/Footer"
 import Navbar from "./components/navbar/Navbar"
-import Cadastro from "./assets/pages/cadastro/Cadastro"
-import Login from "./assets/pages/login/Login"
+import Home from "./pages/home/Home"
+import Cadastro from "./pages/cadastro/Cadastro"
+import Login from "./pages/login/Login"
+
 
 
 function App() {
