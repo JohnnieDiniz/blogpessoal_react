@@ -1,23 +1,37 @@
-import { Link } from "react-router-dom";
+import { useContext } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { AuthContext } from "../../contexts/AuthContext";
 
-export default function NavBar() {
-    return (
+function Navbar() {
 
-        /*Div da NavBar */
-        <div className="bg-indigo-900 w-full py-4">
+	const navigate = useNavigate();
+	
+	const { handleLogout } = useContext(AuthContext);
 
-            {/* Div dos botões */}
-            <div className=" container flex justify-between text-lg mx-8 font-bold text-white">
-                <Link to='/' className="text-2xl font-bold">Blog Pessoal</Link>
-                <div className="text-white gap-4 justify-center flex font-bold">
-                Postagens -
-                Temas -
-                Cadastrar Tema -
-                <Link to="/login" className="hover:underline">Sair</Link> 
-                </div>
+	function logout(){
+		handleLogout();
+		alert("Usuário desconectado com sucesso!");
+		navigate("/");
+	}
+	
+	return (
+		<div
+				className="w-full flex justify-center py-4
+            			   bg-indigo-900 text-white"
+			>
+				<div className="container flex justify-between text-lg mx-8">
+					<Link to="/" className="text-2xl font-bold">Blog Pessoal</Link>
 
-            </div>
-
-        </div>
-    );
+					<div className="flex gap-4">
+            Postagens
+            Temas
+            Cadastrar tema
+            Perfil
+            <Link onClick={logout} to="" className="hover:underline">Sair</Link>
+          </div>
+				</div>
+			</div>
+	)
 }
+
+export default Navbar
