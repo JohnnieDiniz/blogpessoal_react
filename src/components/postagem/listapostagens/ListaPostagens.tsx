@@ -21,7 +21,7 @@ function ListaPostagens() {
 
 	useEffect(() => {
 		if (token === "") {
-			ToastAlerta("Você precisa estar logado!", "Erro")
+			ToastAlerta("Você precisa estar logado!", "erro")
 			navigate("/")
 		}
 	}, [token])
@@ -39,7 +39,7 @@ function ListaPostagens() {
 			})
 		} catch (error) {
 			if (axios.isAxiosError(error)) {
-				ToastAlerta(`Erro ao buscar as postagens (${error.response?.status})`, "Erro")
+				ToastAlerta(`Erro ao buscar as postagens (${error.response?.status})`, "erro")
 				if (error.response?.status === 401) {
 					handleLogout()
 				}

@@ -60,7 +60,7 @@ function Cadastro() {
     // Validção da senha digitada
     if (confirmarSenha !== usuario.senha || usuario.senha.length < 8){
       
-      ToastAlerta("Senhas não conferem e/ou não possuem pelo menos 8 caracteres", "Erro");
+      ToastAlerta("Senhas não conferem e/ou não possuem pelo menos 8 caracteres", "erro");
       setUsuario({...usuario, senha: ''});
       setConfirmarSenha('');
       return;
@@ -73,10 +73,10 @@ function Cadastro() {
         ToastAlerta("Usuário cadastrado com sucesso!","Sucesso");
     }catch(error){
         if (axios.isAxiosError(error) && error.response){
-          ToastAlerta(`Erro ao cadastrar o usuário: ${error.response.status}`,"Erro");
+          ToastAlerta(`Erro ao cadastrar o usuário: ${error.response.status}`,"erro");
           console.log('Resposta da API: ', error.message);
         } else{
-          ToastAlerta("Erro ao cadastrar o usuário! Verifique a conexão com a API!", "Erro");
+          ToastAlerta("Erro ao cadastrar o usuário! Verifique a conexão com a API!", "erro");
         }
     } finally{
       setIsLoading(false);

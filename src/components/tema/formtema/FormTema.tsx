@@ -34,7 +34,7 @@ function FormTema() {
 			})
 		} catch (error) {
 			if (axios.isAxiosError(error)) {
-				ToastAlerta(`Erro ao buscar o tema (${error.response?.status})`, "Erro")
+				ToastAlerta(`Erro ao buscar o tema (${error.response?.status})`, "erro")
 				if (error.response?.status === 401) {
 					handleLogout()
 				}
@@ -52,7 +52,7 @@ function FormTema() {
 	// useEffect para monitorar o token
 	useEffect(() => {
 		if (token === "") {
-			ToastAlerta("Você precisa estar logado!", "Erro")
+			ToastAlerta("Você precisa estar logado!", "erro")
 			navigate("/")
 		}
 	}, [token])
@@ -81,7 +81,7 @@ function FormTema() {
 				ToastAlerta("Tema atualizado com sucesso!", "Sucesso")
 			} catch (error) {
 				if (axios.isAxiosError(error)) {
-					ToastAlerta(`Erro ao atualizar o tema (${error.response?.status})`, "Erro")
+					ToastAlerta(`Erro ao atualizar o tema (${error.response?.status})`, "erro")
 					if (error.response?.status === 401) {
 						handleLogout()
 					}
@@ -98,7 +98,7 @@ function FormTema() {
 				ToastAlerta("Tema cadastrado com sucesso!", "Sucesso")
 			} catch (error) {
 				if (axios.isAxiosError(error)) {
-					ToastAlerta(`Erro ao cadastrar o tema (${error.response?.status})`, "Erro")
+					ToastAlerta(`Erro ao cadastrar o tema (${error.response?.status})`, "erro")
 					if (error.response?.status === 401) {
 						handleLogout()
 					}

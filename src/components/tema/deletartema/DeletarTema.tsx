@@ -35,7 +35,7 @@ function DeletarTema() {
 			})
 		} catch (error) {
 			if (axios.isAxiosError(error)) {
-				ToastAlerta(`Erro ao buscar o tema (${error.response?.status})`, "Erro")
+				ToastAlerta(`Erro ao buscar o tema (${error.response?.status})`, "erro")
 				if (error.response?.status === 401) {
 					handleLogout()
 				}
@@ -54,7 +54,7 @@ function DeletarTema() {
 	// useEffect para monitorar o token
 	useEffect( () => {
 		if (token === ''){
-			ToastAlerta("Você precisa estar logado!", "Erro");
+			ToastAlerta("Você precisa estar logado!", "erro");
 			navigate('/');
 		}
 	}, [token])
@@ -70,11 +70,11 @@ function DeletarTema() {
 					headers: { Authorization: token }
 				})
 
-				ToastAlerta('Tema deletado com sucessso!', "Sucesso")
+				ToastAlerta('Tema deletado com sucessso!', "sucesso")
 
 		}catch (error){
 			if (axios.isAxiosError(error)){
-          ToastAlerta(`Erro ao deletar o tema (${error.response?.status})`, "Erro");
+          ToastAlerta(`Erro ao deletar o tema (${error.response?.status})`, "erro");
 					if(error.response?.status === 401){
 						handleLogout();
 					}

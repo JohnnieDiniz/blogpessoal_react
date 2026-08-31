@@ -11,7 +11,7 @@ function Navbar() {
 
 	function logout() {
 		handleLogout();
-		ToastAlerta("Usuário desconectado com sucesso!", "Sucesso");
+		ToastAlerta("Usuário desconectado com sucesso!", "sucesso");
 		navigate("/");
 	}
 

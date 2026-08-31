@@ -34,7 +34,7 @@ function FormPostagem() {
 			})
 		} catch (error) {
 			if (axios.isAxiosError(error)) {
-				ToastAlerta(`Erro ao buscar a postagem (${error.response?.status})`, "Erro")
+				ToastAlerta(`Erro ao buscar a postagem (${error.response?.status})`, "erro")
 				if (error.response?.status === 401) {
 					handleLogout()
 				}
@@ -49,7 +49,7 @@ function FormPostagem() {
 			})
 		} catch (error) {
 			if (axios.isAxiosError(error)) {
-				ToastAlerta(`Erro ao buscar o tema (${error.response?.status})`, "Erro")
+				ToastAlerta(`Erro ao buscar o tema (${error.response?.status})`, "erro")
 				if (error.response?.status === 401) {
 					handleLogout()
 				}
@@ -65,7 +65,7 @@ function FormPostagem() {
 			})
 		} catch (error) {
 			if (axios.isAxiosError(error)) {
-				ToastAlerta(`Erro ao buscar os temas (${error.response?.status})`, "Erro")
+				ToastAlerta(`Erro ao buscar os temas (${error.response?.status})`, "erro")
 				if (error.response?.status === 401) {
 					handleLogout()
 				}
@@ -75,7 +75,7 @@ function FormPostagem() {
 
 	useEffect(() => {
 		if (token === "") {
-			ToastAlerta("Você precisa estar logado", "Erro")
+			ToastAlerta("Você precisa estar logado", "erro")
 			navigate("/")
 		}
 	}, [token])
@@ -130,12 +130,12 @@ function FormPostagem() {
 					},
 				})
 
-				ToastAlerta("Postagem atualizada com sucesso", "Sucesso")
+				ToastAlerta("Postagem atualizada com sucesso", "sucesso")
 			} catch (error: any) {
 				if (error.toString().includes("401")) {
 					handleLogout()
 				} else {
-					ToastAlerta("Erro ao atualizar a Postagem", "Erro")
+					ToastAlerta("Erro ao atualizar a Postagem", "erro")
 				}
 			}
 		} else {
@@ -146,12 +146,12 @@ function FormPostagem() {
 					},
 				})
 
-				ToastAlerta("Postagem cadastrada com sucesso", "Sucesso")
+				ToastAlerta("Postagem cadastrada com sucesso", "sucesso")
 			} catch (error: any) {
 				if (error.toString().includes("401")) {
 					handleLogout()
 				} else {
-					ToastAlerta("Erro ao cadastrar a Postagem", "Erro")
+					ToastAlerta("Erro ao cadastrar a Postagem", "erro")
 				}
 			}
 		}

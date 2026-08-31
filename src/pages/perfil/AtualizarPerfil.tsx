@@ -36,7 +36,7 @@ function AtualizarPerfil() {
             if (error.toString().includes("401")) {
                 handleLogout()
             } else {
-                ToastAlerta("Usuário não encontrado!", "Erro")
+                ToastAlerta("Usuário não encontrado!", "erro")
                 retornar()
             }
         }
@@ -44,7 +44,7 @@ function AtualizarPerfil() {
 
     useEffect(() => {
         if (token === "") {
-            ToastAlerta("Você precisa estar logado!", "Erro")
+            ToastAlerta("Você precisa estar logado!", "erro")
             navigate("/")
         }
     }, [token])
@@ -83,7 +83,7 @@ function AtualizarPerfil() {
     async function atualizarUsuario(e: SyntheticEvent<HTMLFormElement>) {
         e.preventDefault()
         if (confirmarSenha !== user.senha || user.senha.length < 8) {
-            ToastAlerta("Senhas não conferem e/ou não possuem pelo menos 8 caracteres", "Erro");
+            ToastAlerta("Senhas não conferem e/ou não possuem pelo menos 8 caracteres", "erro");
             setUser({ ...user, senha: '' });
             setConfirmarSenha('');
             return;
@@ -101,7 +101,7 @@ function AtualizarPerfil() {
             sucesso()
         } catch (error) {
             if (axios.isAxiosError(error)) {
-                ToastAlerta(`Erro ao cadastrar o usuário (${error.response?.status})`, "Erro")
+                ToastAlerta(`Erro ao cadastrar o usuário (${error.response?.status})`, "erro")
                 return;
             }
         } finally {

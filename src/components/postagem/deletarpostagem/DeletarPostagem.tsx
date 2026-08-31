@@ -28,7 +28,7 @@ function DeletarPostagem() {
 			})
 		} catch (error) {
 			if (axios.isAxiosError(error)) {
-				ToastAlerta(`Erro ao buscar a postagem (${error.response?.status})` , 'Erro ao buscar')
+				ToastAlerta(`Erro ao buscar a postagem (${error.response?.status})` , 'erro')
 				if (error.response?.status === 401) {
 					handleLogout()
 				}
@@ -38,7 +38,7 @@ function DeletarPostagem() {
 
 	useEffect(() => {
 		if (token === "") {
-			ToastAlerta("Você precisa estar logado", "Você precisa estar logado!")
+			ToastAlerta("Você precisa estar logado", "erro")
 			navigate("/")
 		}
 	}, [token])
@@ -59,12 +59,12 @@ function DeletarPostagem() {
 				},
 			})
 
-			ToastAlerta("Postagem apagada com sucesso", "Sucesso")
+			ToastAlerta("Postagem apagada com sucesso", "sucesso")
 		} catch (error: any) {
 			if (error.toString().includes("401")) {
 				handleLogout()
 			} else {
-				ToastAlerta("Erro ao deletar a postagem.", "Erro")
+				ToastAlerta("Erro ao deletar a postagem.", "erro")
 			}
 		}
 

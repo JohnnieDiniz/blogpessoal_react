@@ -27,7 +27,7 @@ function ListaTemas() {
 	// useEffect para monitorar o token
 	useEffect(() => {
 		if (token === "") {
-			ToastAlerta("Você precisa estar logado!", "Erro")
+			ToastAlerta("Você precisa estar logado!", "erro")
 			navigate("/")
 		}
 	}, [token])
@@ -47,7 +47,7 @@ function ListaTemas() {
 			})
 		} catch (error) {
 			if (axios.isAxiosError(error)) {
-				ToastAlerta(`Erro ao buscar os temas (${error.response?.status})`, "Erro")
+				ToastAlerta(`Erro ao buscar os temas (${error.response?.status})`, "erro")
 				if (error.response?.status === 401) {
 					handleLogout()
 				}
