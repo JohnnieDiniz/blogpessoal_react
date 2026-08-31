@@ -5,7 +5,7 @@ import type Tema from "../../../models/Tema"
 
 import axios from "axios"
 import { ClipLoader } from "react-spinners"
-import { atualizar, buscar, cadastrar } from "../../../service/Service"
+import { buscar, atualizar, cadastrar } from "../../../service/Service"
 
 function FormTema() {
 	// Objeto responsável redirecionar o tema para uma outra rota
