@@ -6,6 +6,7 @@ import type Postagem from "../../../models/Postagem"
 
 import axios from "axios"
 import { buscar, deletar } from "../../../service/Service"
+import { ToastAlerta } from "../../../utils/ToastAlerta"
 
 function DeletarPostagem() {
 	const navigate = useNavigate()
@@ -27,7 +28,7 @@ function DeletarPostagem() {
 			})
 		} catch (error) {
 			if (axios.isAxiosError(error)) {
-				alert(`Erro ao buscar a postagem (${error.response?.status})`)
+				ToastAlerta(`Erro ao buscar a postagem (${error.response?.status})` , 'Erro ao buscar')
 				if (error.response?.status === 401) {
 					handleLogout()
 				}
@@ -37,7 +38,7 @@ function DeletarPostagem() {
 
 	useEffect(() => {
 		if (token === "") {
-			alert("Você precisa estar logado")
+			ToastAlerta("Você precisa estar logado", "Você precisa estar logado!")
 			navigate("/")
 		}
 	}, [token])
@@ -58,12 +59,12 @@ function DeletarPostagem() {
 				},
 			})
 
-			alert("Postagem apagada com sucesso")
+			ToastAlerta("Postagem apagada com sucesso", "Sucesso")
 		} catch (error: any) {
 			if (error.toString().includes("401")) {
 				handleLogout()
 			} else {
-				alert("Erro ao deletar a postagem.")
+				ToastAlerta("Erro ao deletar a postagem.", "Erro")
 			}
 		}
 

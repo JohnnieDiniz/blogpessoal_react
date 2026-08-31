@@ -14,11 +14,13 @@ import ListaPostagens from "./components/postagem/listapostagens/ListaPostagens"
 import Perfil from "./pages/perfil/Perfil"
 import AtualizarPerfil from "./pages/perfil/AtualizarPerfil"
 import 'react-toastify/dist/ReactToastify.css'
+import { ToastContainer } from 'react-toastify';
 
 
 function App() {
 	return (
 		<AuthProvider>
+			<ToastContainer/>
 			<BrowserRouter>
 				<Navbar />
 				<div className="min-h-[80vh]">

@@ -7,6 +7,7 @@ import { AuthContext } from "../../../contexts/AuthContext"
 import axios from "axios"
 import { SyncLoader } from "react-spinners"
 import { buscar } from "../../../service/Service"
+import { ToastAlerta } from "../../../utils/ToastAlerta"
 
 function ListaTemas() {
 	// Objeto responsável redirecionar o usuário para uma outra rota
@@ -26,7 +27,7 @@ function ListaTemas() {
 	// useEffect para monitorar o token
 	useEffect(() => {
 		if (token === "") {
-			alert("Você precisa estar logado!")
+			ToastAlerta("Você precisa estar logado!", "Erro")
 			navigate("/")
 		}
 	}, [token])
@@ -46,7 +47,7 @@ function ListaTemas() {
 			})
 		} catch (error) {
 			if (axios.isAxiosError(error)) {
-				alert(`Erro ao buscar os temas (${error.response?.status})`)
+				ToastAlerta(`Erro ao buscar os temas (${error.response?.status})`, "Erro")
 				if (error.response?.status === 401) {
 					handleLogout()
 				}

@@ -6,6 +6,7 @@ import type Tema from "../../../models/Tema"
 import axios from "axios"
 import { ClipLoader } from "react-spinners"
 import { buscar, atualizar, cadastrar } from "../../../service/Service"
+import { ToastAlerta } from "../../../utils/ToastAlerta"
 
 function FormTema() {
 	// Objeto responsável redirecionar o tema para uma outra rota
@@ -33,7 +34,7 @@ function FormTema() {
 			})
 		} catch (error) {
 			if (axios.isAxiosError(error)) {
-				alert(`Erro ao buscar o tema (${error.response?.status})`)
+				ToastAlerta(`Erro ao buscar o tema (${error.response?.status})`, "Erro")
 				if (error.response?.status === 401) {
 					handleLogout()
 				}
@@ -51,7 +52,7 @@ function FormTema() {
 	// useEffect para monitorar o token
 	useEffect(() => {
 		if (token === "") {
-			alert("Você precisa estar logado!")
+			ToastAlerta("Você precisa estar logado!", "Erro")
 			navigate("/")
 		}
 	}, [token])
@@ -77,10 +78,10 @@ function FormTema() {
 				await atualizar(`/temas`, tema, setTema, {
 					headers: { Authorization: token },
 				})
-				alert("Tema atualizado com sucesso!")
+				ToastAlerta("Tema atualizado com sucesso!", "Sucesso")
 			} catch (error) {
 				if (axios.isAxiosError(error)) {
-					alert(`Erro ao atualizar o tema (${error.response?.status})`)
+					ToastAlerta(`Erro ao atualizar o tema (${error.response?.status})`, "Erro")
 					if (error.response?.status === 401) {
 						handleLogout()
 					}
@@ -94,10 +95,10 @@ function FormTema() {
 				await cadastrar(`/temas`, tema, setTema, {
 					headers: { Authorization: token },
 				})
-				alert("Tema cadastrado com sucesso!")
+				ToastAlerta("Tema cadastrado com sucesso!", "Sucesso")
 			} catch (error) {
 				if (axios.isAxiosError(error)) {
-					alert(`Erro ao cadastrar o tema (${error.response?.status})`)
+					ToastAlerta(`Erro ao cadastrar o tema (${error.response?.status})`, "Erro")
 					if (error.response?.status === 401) {
 						handleLogout()
 					}

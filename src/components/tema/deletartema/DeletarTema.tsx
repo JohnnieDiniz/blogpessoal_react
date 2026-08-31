@@ -6,6 +6,7 @@ import type Tema from "../../../models/Tema";
 
 import { ClipLoader } from "react-spinners";
 import { buscar, deletar } from "../../../service/Service";
+import { ToastAlerta } from "../../../utils/ToastAlerta";
 
 function DeletarTema() {
 
@@ -34,7 +35,7 @@ function DeletarTema() {
 			})
 		} catch (error) {
 			if (axios.isAxiosError(error)) {
-				alert(`Erro ao buscar o tema (${error.response?.status})`)
+				ToastAlerta(`Erro ao buscar o tema (${error.response?.status})`, "Erro")
 				if (error.response?.status === 401) {
 					handleLogout()
 				}
@@ -53,7 +54,7 @@ function DeletarTema() {
 	// useEffect para monitorar o token
 	useEffect( () => {
 		if (token === ''){
-			alert("Você precisa estar logado!");
+			ToastAlerta("Você precisa estar logado!", "Erro");
 			navigate('/');
 		}
 	}, [token])
@@ -69,11 +70,11 @@ function DeletarTema() {
 					headers: { Authorization: token }
 				})
 
-				alert('Tema deletado com sucessso!')
+				ToastAlerta('Tema deletado com sucessso!', "Sucesso")
 
 		}catch (error){
 			if (axios.isAxiosError(error)){
-          alert(`Erro ao deletar o tema (${error.response?.status})`);
+          ToastAlerta(`Erro ao deletar o tema (${error.response?.status})`, "Erro");
 					if(error.response?.status === 401){
 						handleLogout();
 					}

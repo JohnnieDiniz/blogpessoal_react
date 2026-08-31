@@ -7,6 +7,7 @@ import type Tema from "../../../models/Tema"
 
 import axios from "axios"
 import { buscar, atualizar, cadastrar } from "../../../service/Service"
+import { ToastAlerta } from "../../../utils/ToastAlerta"
 
 function FormPostagem() {
 	const navigate = useNavigate()
@@ -33,7 +34,7 @@ function FormPostagem() {
 			})
 		} catch (error) {
 			if (axios.isAxiosError(error)) {
-				alert(`Erro ao buscar a postagem (${error.response?.status})`)
+				ToastAlerta(`Erro ao buscar a postagem (${error.response?.status})`, "Erro")
 				if (error.response?.status === 401) {
 					handleLogout()
 				}
@@ -48,7 +49,7 @@ function FormPostagem() {
 			})
 		} catch (error) {
 			if (axios.isAxiosError(error)) {
-				alert(`Erro ao buscar o tema (${error.response?.status})`)
+				ToastAlerta(`Erro ao buscar o tema (${error.response?.status})`, "Erro")
 				if (error.response?.status === 401) {
 					handleLogout()
 				}
@@ -64,7 +65,7 @@ function FormPostagem() {
 			})
 		} catch (error) {
 			if (axios.isAxiosError(error)) {
-				alert(`Erro ao buscar os temas (${error.response?.status})`)
+				ToastAlerta(`Erro ao buscar os temas (${error.response?.status})`, "Erro")
 				if (error.response?.status === 401) {
 					handleLogout()
 				}
@@ -74,7 +75,7 @@ function FormPostagem() {
 
 	useEffect(() => {
 		if (token === "") {
-			alert("Você precisa estar logado")
+			ToastAlerta("Você precisa estar logado", "Erro")
 			navigate("/")
 		}
 	}, [token])
@@ -129,12 +130,12 @@ function FormPostagem() {
 					},
 				})
 
-				alert("Postagem atualizada com sucesso")
+				ToastAlerta("Postagem atualizada com sucesso", "Sucesso")
 			} catch (error: any) {
 				if (error.toString().includes("401")) {
 					handleLogout()
 				} else {
-					alert("Erro ao atualizar a Postagem")
+					ToastAlerta("Erro ao atualizar a Postagem", "Erro")
 				}
 			}
 		} else {
@@ -145,12 +146,12 @@ function FormPostagem() {
 					},
 				})
 
-				alert("Postagem cadastrada com sucesso")
+				ToastAlerta("Postagem cadastrada com sucesso", "Sucesso")
 			} catch (error: any) {
 				if (error.toString().includes("401")) {
 					handleLogout()
 				} else {
-					alert("Erro ao cadastrar a Postagem")
+					ToastAlerta("Erro ao cadastrar a Postagem", "Erro")
 				}
 			}
 		}
