@@ -13,6 +13,7 @@ import FormPostagem from "./components/postagem/formpostagem/FormPostagem";
 import ListaPostagens from "./components/postagem/listapostagens/ListaPostagens";
 import Perfil from "./pages/perfil/Perfil"
 import AtualizarPerfil from "./pages/perfil/AtualizarPerfil"
+import 'react-toastify/dist/ReactToastify.css'
 
 
 function App() {
@@ -34,7 +35,7 @@ function App() {
 						<Route path="/editarpostagem/:id" element={<FormPostagem/>} />
 						<Route path="/deletarpostagem/:id" element={<DeletarPostagem/>} />
 						<Route path="/perfil" element={<Perfil/>} />
-						<Route path="/atualizarperfil" element={<AtualizarPerfil/>} />
+						<Route path="/atualizarusuario" element={<AtualizarPerfil/>} />
 					</Routes>
 				</div>
 				<Footer />

@@ -2,10 +2,11 @@ import { createContext, useState, type ReactNode } from "react";
 import type UsuarioLogin from "../models/UsuarioLogin";
 
 import axios from "axios";
+import { ToastAlerta } from "../utils/ToastAlerta";
 import { login } from "../service/Service";
 
 // Definir os Estados e Funções disponibilizadas pela Context
-interface AuthContextProps{
+interface AuthContextProps {
   usuario: UsuarioLogin
   handleLogin(usuario: UsuarioLogin): void
   handleLogout(): void
@@ -13,7 +14,7 @@ interface AuthContextProps{
 }
 
 // Quem irá consumir a context
-interface AuthProviderProps{
+interface AuthProviderProps {
   children: ReactNode
 }
 
@@ -23,57 +24,61 @@ export const AuthContext = createContext({} as AuthContextProps)
 
 // Inicializar o provedor AuthProvider
 // O provedor irá implementar as funções e inicializar os estados
-export function AuthProvider({ children }: AuthProviderProps){
+export function AuthProvider({ children }: AuthProviderProps) {
 
-  // Inicializar o estado usuario, que é do tipo UsuarioLogin
+  // Inicializar o estado usuário, que é do tipo UsuarioLogin
   const [usuario, setUsuario] = useState<UsuarioLogin>({
     id: 0,
-    nome: '',
-    usuario: '',
-    senha: '',
-    foto: '',
-    token: '',
+    nome: "",
+    usuario: "",
+    senha: "",
+    foto: "",
+    token: "",
   })
 
   // Inicializar o estado isLoading
   const [isLoading, setIsLoading] = useState<boolean>(false);
 
-  // Implementar a função handleLogin (autenticar usuário)
-  async function handleLogin(usuarioLogin: UsuarioLogin){
+  // Implementar a função handleLogin
+  async function handleLogin(usuarioLogin: UsuarioLogin) {
 
     setIsLoading(true);
 
-    try{
+    try {
       await login(`/usuarios/logar`, usuarioLogin, setUsuario);
-      alert("Usuário Autenticado com sucesso!")
-    }catch(error){
-      if (axios.isAxiosError(error) && error.response){
-          alert(`Erro ao autenticar o usuário: ${error.response.status}`);
-          console.log('Resposta da API: ', error.message);
-        } else{
-          alert("Erro ao autenticar o usuário! Verifique a conexão com a API!");
-        }
-    }finally{
+      ToastAlerta("Usuário Autenticado com sucesso!", "sucesso")
+
+    } catch (error) {
+      if (axios.isAxiosError(error) && error.response) {
+        ToastAlerta(`Erro ao autenticar o usuário: ${error.response.status}`, "erro");
+        console.log("Resposta da API: ", error.response.data)
+      } else {
+        ToastAlerta("Erro ao autenticar o usuário! Verifique a conexão com a API!", "erro")
+      }
+
+    } finally {
       setIsLoading(false);
     }
+
   }
 
-   // Implementar a função handleLogout (desconectar o usuário)
-   function handleLogout(){
-      setUsuario({
-        id: 0,
-        nome: '',
-        usuario: '',
-        senha: '',
-        foto: '',
-        token: '',
-      })
-   }
+  // Implementar a função handleLogout (desconectar o usuário)
+  function handleLogout() {
+    setUsuario({
+      id: 0,
+      nome: "",
+      usuario: "",
+      senha: "",
+      foto: "",
+      token: "",
+    })
+  }
 
-   return(
-      <AuthContext.Provider value={{ usuario, handleLogin, handleLogout, isLoading}}>
-        { children }
-      </AuthContext.Provider>
-   )
+  return (
+    <AuthContext.Provider value={{ usuario, handleLogin, handleLogout, isLoading }}>
+      {children}
+    </AuthContext.Provider>
+
+  )
+
 }
-
