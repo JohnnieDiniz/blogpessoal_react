@@ -78,7 +78,7 @@ function FormTema() {
 				await atualizar(`/temas`, tema, setTema, {
 					headers: { Authorization: token },
 				})
-				ToastAlerta("Tema atualizado com sucesso!", "Sucesso")
+				ToastAlerta("Tema atualizado com sucesso!", "sucesso")
 			} catch (error) {
 				if (axios.isAxiosError(error)) {
 					ToastAlerta(`Erro ao atualizar o tema (${error.response?.status})`, "erro")
@@ -95,7 +95,7 @@ function FormTema() {
 				await cadastrar(`/temas`, tema, setTema, {
 					headers: { Authorization: token },
 				})
-				ToastAlerta("Tema cadastrado com sucesso!", "Sucesso")
+				ToastAlerta("Tema cadastrado com sucesso!", "sucesso")
 			} catch (error) {
 				if (axios.isAxiosError(error)) {
 					ToastAlerta(`Erro ao cadastrar o tema (${error.response?.status})`, "erro")
